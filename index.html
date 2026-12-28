@@ -3,6 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <!-- Safety: the page may only run its own scripts, and only load from the places listed here -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
   <title>Soul Swarm world stats</title>
   <meta name="description" content="Everything all players did together in Soul Swarm Simulator: ectoplasm, souls, monsters, skills and items.">
   <link rel="icon" href="img/logo.png">

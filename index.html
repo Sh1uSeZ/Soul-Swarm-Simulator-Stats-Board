@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Soul Swarm world stats</title>
+  <meta name="description" content="Everything all players did together in Soul Swarm Simulator: ectoplasm, souls, monsters, skills and items.">
+  <link rel="icon" href="img/logo.png">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Jersey+25&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/graves.css">
+  <link rel="stylesheet" href="css/numbers.css">
+  <link rel="stylesheet" href="css/days.css">
+  <link rel="stylesheet" href="css/lists.css">
+  <link rel="stylesheet" href="css/monsters.css">
+  <link rel="stylesheet" href="css/table.css">
+</head>
+<body>
+  <header class="band top">
+    <div class="bar">
+      <div class="brand"><img src="img/logo.png" alt=""><div>Soul Swarm Simulator<small id="source"></small></div></div>
+      <div class="tabs" role="group" aria-label="Time" id="tabs"></div>
+    </div>
+    <h1 id="title">Counting souls...</h1>
+    <p class="sub" id="subtitle"></p>
+    <div id="graves"></div>
+  </header>
+
+  <main>
+    <section class="band deep"><div id="numbers"></div></section>
+
+    <section class="band">
+      <div class="head"><h2>Day by day</h2><div class="tabs small" role="group" aria-label="What to show" id="days-tabs"></div></div>
+      <div id="days"></div>
+    </section>
+
+    <section class="band deep two">
+      <div><div class="head"><h2>Ectoplasm by colour</h2><p>Ectoplasm from tokens has no colour</p></div><div id="colors"></div></div>
+      <div><div class="head"><h2>Ectoplasm by field</h2><p>Where players dig the most</p></div><div id="fields"></div></div>
+    </section>
+
+    <section class="band"><div class="head"><h2>Monsters beaten</h2><p id="monsters-text"></p></div><div id="monsters"></div></section>
+
+    <section class="band deep two">
+      <div><div class="head"><h2>All souls by time used</h2><p>Minutes spent in players' tombs, added up over every tomb</p></div><div id="souls-used"></div></div>
+      <div><div class="head"><h2>Souls called</h2><p>How many times each soul came out of a tomb</p></div><div id="souls-called"></div></div>
+    </section>
+
+    <section class="band two">
+      <div><div class="head"><h2>Skills used</h2></div><div id="skills"></div></div>
+      <div><div class="head"><h2>Items found</h2></div><div id="items"></div></div>
+    </section>
+
+    <section class="band deep">
+      <details>
+        <summary>Every number in one table</summary>
+        <input type="search" id="table-search" placeholder="Search, like skeleton or green" aria-label="Search the table">
+        <div class="scroll"><table><thead><tr><th>Number</th><th>Ever</th><th>Year</th><th>Month</th><th>Today</th></tr></thead><tbody id="table"></tbody></table></div>
+      </details>
+    </section>
+  </main>
+
+  <div id="tip" role="tooltip"></div>
+  <noscript><p class="band">This page needs JavaScript to show the numbers.</p></noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

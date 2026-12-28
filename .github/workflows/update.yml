@@ -1,0 +1,74 @@
+# Reads the newest numbers from Roblox and puts the website online.
+# It runs every hour, after every push, and when you press "Run workflow" in the Actions tab.
+name: Update website
+
+on:
+  schedule:
+    - cron: "17 * * * *" # every hour at minute 17 (GitHub is often a few minutes late)
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # to save the new numbers in data/
+    outputs:
+      numbers: ${{ steps.numbers.outcome }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main # the newest version, also when this run had to wait
+
+      - name: Read the numbers from Roblox
+        id: numbers
+        continue-on-error: true # the website still goes online with the last good numbers
+        run: node scripts/update.mjs
+        env:
+          ROBLOX_API_KEY: ${{ secrets.ROBLOX_API_KEY }}
+
+      - name: Save the numbers
+        run: |
+          git add data
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "New numbers"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - name: Collect the website
+        run: mkdir _site && cp -r index.html css js img data _site/
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  check:
+    # makes the run red when Roblox could not be read, so you notice it
+    needs: [build, deploy]
+    if: always() && needs.build.outputs.numbers == 'failure'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "::error::Roblox could not be read. Open the step 'Read the numbers from Roblox' to see why." && exit 1

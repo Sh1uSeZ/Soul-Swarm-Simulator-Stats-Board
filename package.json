@@ -1,0 +1,9 @@
+{
+  "name": "soul-swarm-stats-board",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "preview": "node scripts/preview.mjs",
+    "update": "node scripts/update.mjs"
+  }
+}

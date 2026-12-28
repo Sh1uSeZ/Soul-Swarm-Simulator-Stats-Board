@@ -1,0 +1,10 @@
+/* The graveyard at the top: a taller grave = a soul that is used more */
+.yard, .grave-names { display: grid; grid-template-columns: repeat(var(--count), minmax(0, 1fr)); gap: clamp(6px, 1.4vw, 18px); }
+.yard { align-items: end; height: clamp(290px, 36vw, 400px); margin-top: 20px; }
+.grave { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+.grave .icon { --s: clamp(40px, 6.4vw, 64px); margin-bottom: 4px; }
+.stone { width: 100%; max-width: 104px; min-height: 58px; padding-top: 14px; border-radius: 44px 44px 0 0; background: #b9aed6; box-shadow: inset -10px 0 0 #9c90bf; color: #1a1326; text-align: center; line-height: 1.1; }
+.stone b { display: block; padding-right: 6px; font: 400 clamp(17px, 2.4vw, 24px)/1.1 "Jersey 25", sans-serif; }
+.stone span { padding-right: 6px; font-size: 13px; font-weight: 700; }
+.grave-names { position: relative; z-index: 0; padding: 18px 0 16px; text-align: center; font-size: clamp(13px, 1.5vw, 15px); font-weight: 700; line-height: 1.2; }
+.grave-names::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); background: var(--grass); } /* grass from edge to edge */

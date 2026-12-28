@@ -1,0 +1,7 @@
+/* The monsters. One that nobody has beaten yet is a dark shadow */
+.monsters { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 20px 12px; }
+.monsters > div { text-align: center; font-weight: 700; line-height: 1.25; }
+.monsters .icon { --s: 88px; display: block; margin: 0 auto 4px; }
+.monsters .num { display: block; font-size: 26px; }
+.monsters .none .icon { filter: brightness(0) opacity(.45); }
+@media (max-width: 600px) { .monsters { grid-template-columns: repeat(3, minmax(0, 1fr)); } .monsters .icon { --s: 80px; } }

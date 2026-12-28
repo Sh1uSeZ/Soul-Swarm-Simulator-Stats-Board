@@ -1,0 +1,7 @@
+/* The chart with one bar for each day */
+.days { display: flex; align-items: flex-end; gap: 2px; height: 220px; border-bottom: 2px solid var(--line); }
+.day { flex: 1; max-width: 48px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.day:hover { background: #ffffff12; }
+.day i { width: 100%; min-height: 2px; background: var(--soul); border-radius: 4px 4px 0 0; }
+.day.best b { font-size: 14px; white-space: nowrap; }
+.days-foot { display: flex; justify-content: space-between; margin-top: 6px; font-size: 14px; color: var(--dim); }

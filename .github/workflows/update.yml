@@ -33,7 +33,7 @@ jobs:
         continue-on-error: true # the website still goes online with the last good numbers
         run: node scripts/update.mjs
         env:
-          ROBLOX_API_KEY: ${{ secrets.ROBLOX_API_KEY }}
+          ROBLOX_API_KEY: ${{ secrets.ROBLOX_SSS_API_KEY }}
 
       - name: Save the numbers
         run: |

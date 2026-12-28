@@ -8,7 +8,7 @@ const wait = (seconds) => new Promise((done) => setTimeout(done, seconds * 1000)
 
 const HELP = {
   400: "Roblox does not understand the request. Is UNIVERSE_ID in scripts/settings.mjs right?",
-  401: "The Roblox key is wrong, expired or turned off. Make a new one and put it in the GitHub secret ROBLOX_API_KEY.",
+  401: "The Roblox key is wrong, expired or turned off. Make a new one and put it in the GitHub secret ROBLOX_SSS_API_KEY.",
   403: "The Roblox key may not read this game. Give it the data store permission to read entries, for this experience, and leave the IP restriction off.",
 };
 

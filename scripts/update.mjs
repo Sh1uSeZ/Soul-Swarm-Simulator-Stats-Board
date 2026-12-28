@@ -44,7 +44,7 @@ async function update() {
 }
 
 if (!process.env.ROBLOX_API_KEY) {
-  console.log("::warning::There is no Roblox key yet, so the numbers stay as they are. Add the secret ROBLOX_API_KEY (see README.md).");
+  console.log("::warning::There is no Roblox key yet, so the numbers stay as they are. Add the secret ROBLOX_SSS_API_KEY (see README.md).");
 } else {
   try { await update(); } catch (problem) { console.log(`::error::${problem.message}`); process.exitCode = 1; }
 }

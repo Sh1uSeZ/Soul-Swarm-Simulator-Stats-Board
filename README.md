@@ -23,7 +23,7 @@ Then open http://localhost:4173. Stop it with Ctrl+C.
    - Access permissions: the data store API, only for Soul Swarm Simulator
    - Operations: only the ones that **read** entries and versions. Nothing that writes or deletes
    - Leave the IP restriction off, because GitHub's computers change their address
-4. **Give the key to GitHub:** Settings > Secrets and variables > Actions > New repository secret. Name `ROBLOX_API_KEY`, and paste the key as the value.
+4. **Give the key to GitHub:** Settings > Secrets and variables > Actions > New repository secret. Name `ROBLOX_SSS_API_KEY`, and paste the key as the value.
 5. **Start it:** Actions > Update website > Run workflow.
 
 Never put the key in a file or in a message. If somebody saw it, delete it on the Roblox page and make a new one.

@@ -30,6 +30,18 @@
   "2026-12-25": {},
   "2026-12-26": {},
   "2026-12-27": {},
-  "2026-12-28": {}
+  "2026-12-28": {},
+  "2026-12-29": {
+   "Ecto_All": 1794,
+   "Ecto_Green": 432,
+   "Ecto_White": 249,
+   "Ecto_Blue": 692,
+   "FragmentsEarned": 2500,
+   "SoulsSpent": 1200,
+   "BlocksDug": 1114,
+   "Visits": 2,
+   "MinutesPlayed": 10,
+   "QuestsDone": 2
+  }
  }
 }

@@ -14,6 +14,8 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/graves.css">
   <link rel="stylesheet" href="css/numbers.css">
+  <link rel="stylesheet" href="css/best.css">
+  <link rel="stylesheet" href="css/search.css">
   <link rel="stylesheet" href="css/days.css">
   <link rel="stylesheet" href="css/lists.css">
   <link rel="stylesheet" href="css/monsters.css">
@@ -31,31 +33,58 @@
   </header>
 
   <main>
-    <section class="band deep"><div id="numbers"></div></section>
+    <section class="band deep"><div id="numbers"></div><div id="averages"></div></section>
+
+    <section class="band">
+      <div class="head"><h2>Best players</h2><div class="tabs small" role="group" aria-label="Which list" id="best-tabs"></div><p>Everything since a player started. The list is new every hour</p></div>
+      <div id="best"></div>
+    </section>
+
+    <section class="band deep">
+      <div class="head"><h2>Find a player</h2><p>See the graveyard, the gear and the numbers of anybody who played</p></div>
+      <div class="find">
+        <form id="search-form" role="search"><input type="search" id="search" placeholder="Roblox username" aria-label="Roblox username" maxlength="21" autocomplete="off" autocapitalize="off" spellcheck="false"><button>Search</button></form>
+        <div class="found" id="search-list"></div>
+        <p id="search-text" role="status"></p>
+      </div>
+      <div id="player"></div>
+    </section>
 
     <section class="band">
       <div class="head"><h2>Day by day</h2><div class="tabs small" role="group" aria-label="What to show" id="days-tabs"></div></div>
       <div id="days"></div>
     </section>
 
-    <section class="band deep two">
+    <section class="band deep"><div class="head"><h2>When people play</h2><p id="hours-text"></p></div><div id="hours"></div></section>
+
+    <section class="band two">
       <div><div class="head"><h2>Ectoplasm by colour</h2><p>Ectoplasm from tokens has no colour</p></div><div id="colors"></div></div>
-      <div><div class="head"><h2>Ectoplasm by field</h2><p>Where players dig the most</p></div><div id="fields"></div></div>
+      <div><div class="head"><h2>Ectoplasm by field</h2><div class="tabs small" role="group" aria-label="Colour" id="fields-tabs"></div></div><div id="fields"></div></div>
     </section>
 
-    <section class="band"><div class="head"><h2>Monsters beaten</h2><p id="monsters-text"></p></div><div id="monsters"></div></section>
+    <section class="band deep"><div class="head"><h2>Monsters beaten</h2><p id="monsters-text"></p></div><div id="monsters"></div></section>
 
-    <section class="band deep two">
+    <section class="band two">
       <div><div class="head"><h2>All souls by time used</h2><p>Minutes spent in players' tombs, added up over every tomb</p></div><div id="souls-used"></div></div>
       <div><div class="head"><h2>Souls called</h2><p>How many times each soul came out of a tomb</p></div><div id="souls-called"></div></div>
     </section>
 
-    <section class="band two">
+    <section class="band deep two">
       <div><div class="head"><h2>Skills used</h2></div><div id="skills"></div></div>
-      <div><div class="head"><h2>Items found</h2></div><div id="items"></div></div>
+      <div><div class="head"><h2>Quests finished for</h2></div><div id="quests"></div></div>
     </section>
 
-    <section class="band deep">
+    <section class="band two">
+      <div><div class="head"><h2>Items found</h2></div><div id="items"></div></div>
+      <div><div class="head"><h2>Items used</h2></div><div id="items-used"></div></div>
+    </section>
+
+    <section class="band deep two">
+      <div><div class="head"><h2>Tools by time used</h2><p>Minutes players had them in their hand</p></div><div id="tools"></div></div>
+      <div><div class="head"><h2>Tools and bags bought</h2></div><div id="bought"></div></div>
+    </section>
+
+    <section class="band">
       <details>
         <summary>Every number in one table</summary>
         <input type="search" id="table-search" placeholder="Search, like skeleton or green" aria-label="Search the table">

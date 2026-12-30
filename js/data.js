@@ -8,14 +8,17 @@ async function json(file) {
 }
 
 export async function load() {
+  const best = json("players/players.json").catch(() => null); // not there yet: the page works without it
   const [latest, history, names, icons] = await Promise.all(["data/latest.json", "data/history.json", "data/names.json", "img/icons.json"].map(json));
   setIcons(icons);
+  const players = await best;
   return {
     period: "Ever",
     isLive: latest.Source === "Live",
     madeAt: new Date(latest.MadeAt * 1000),
     days: history.Source === latest.Source ? history.Days : {},
     names,
+    players: players?.Source === latest.Source ? players : { People: [], Lists: {} },
     monsters: Object.keys(icons.monsters),
 
     // all numbers of a time: stats.of("Year").Mob_Skeleton

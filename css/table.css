@@ -2,10 +2,10 @@
 summary { display: flex; align-items: center; min-height: 44px; font-size: 18px; font-weight: 800; cursor: pointer; }
 summary::before { content: "+"; width: 1.1em; font: 400 24px "Jersey 25", sans-serif; }
 details[open] summary::before { content: "-"; }
-input[type=search] { width: 100%; padding: 10px 12px; border: 2px solid var(--line); border-radius: 8px; background: var(--night); color: var(--ink); font: 500 16px Nunito, sans-serif; }
+input[type=search] { width: 100%; padding: 10px 12px; border: 2px solid var(--line); border-radius: 8px; background: #1f1833; color: var(--ink); font: 500 16px Nunito, sans-serif; }
 ::placeholder { color: #b5a9d6; opacity: 1; }
 .scroll { overflow-x: auto; margin-top: 12px; }
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
-th:first-child, td:first-child { position: sticky; left: 0; min-width: 130px; background: var(--deep); text-align: left; white-space: normal; }
+th:first-child, td:first-child { position: sticky; left: 0; min-width: 130px; background: var(--night); text-align: left; white-space: normal; }
 @media (max-width: 600px) { table { font-size: 13px; } th, td { padding: 8px 6px; } }

@@ -10,5 +10,6 @@ const EMPTY = '<span class="icon" aria-hidden="true"></span>';
 
 // "Soul_Zombie", "Skill_Chomp", "Item_Bone" or "ui_Skull"
 export const icon = (id) => (Object.hasOwn(icons.at, id) ? cut("", "icons.png", icons.at[id], icons.cols, icons.rows) : EMPTY);
+export const gear = (id) => (Object.hasOwn(icons.gear ?? {}, id) ? cut("gear-picture", "gear.png", icons.gear[id], 8, icons.gearRows) : EMPTY);
 export const monster = (id) => (Object.hasOwn(icons.monsters, id) ? cut("monster", "monsters.png", icons.monsters[id], 6, 3) : EMPTY);
 export const drop = (color) => `<svg class="drop" viewBox="0 0 8 10" shape-rendering="crispEdges" aria-hidden="true"><path fill="${color}" d="M3 0h2v2h1v2h1v1h1v3H7v1H6v1H2V9H1V8H0V5h1V4h1V2h1z"/><path fill="#fff" opacity=".6" d="M2 5h1v2H2z"/></svg>`;

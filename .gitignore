@@ -1,5 +1,6 @@
 node_modules/
 _site/
+players/
 .env
 *.key
 .DS_Store

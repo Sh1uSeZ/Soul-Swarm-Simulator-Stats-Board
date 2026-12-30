@@ -1,6 +1,7 @@
 // THE ROBOT: reads the numbers of all players from Roblox and saves them in data/. GitHub starts it every hour (.github/workflows/update.yml).
 // If anything goes wrong nothing is saved, so the website keeps the last good numbers.
 import { readFile, writeFile } from "node:fs/promises";
+import { savePlayers } from "./players.mjs";
 import { readEntry } from "./roblox.mjs";
 import { DAYS_BACK, KEEP_PER_DAY, PARTS, SOURCE } from "./settings.mjs";
 
@@ -46,5 +47,5 @@ async function update() {
 if (!process.env.ROBLOX_API_KEY) {
   console.log("::warning::There is no Roblox key yet, so the numbers stay as they are. Add the secret ROBLOX_SSS_API_KEY (see README.md).");
 } else {
-  try { await update(); } catch (problem) { console.log(`::error::${problem.message}`); process.exitCode = 1; }
+  try { await update(); await savePlayers(); } catch (problem) { console.log(`::error::${problem.message}`); process.exitCode = 1; }
 }

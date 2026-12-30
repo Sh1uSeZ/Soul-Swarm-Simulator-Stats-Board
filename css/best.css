@@ -1,0 +1,29 @@
+/* The best players */
+#best-tabs { flex-wrap: wrap; }
+.podium { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+.podium ol { margin: 0; padding: 0; list-style: none; }
+.face { display: grid; place-items: center; width: var(--f, 44px); height: var(--f, 44px); border-radius: 50%; background: var(--dusk); object-fit: cover; font: 400 calc(var(--f, 44px) * .5)/1 "Jersey 25", Nunito, sans-serif; }
+.who { overflow: hidden; }
+.who b, .who small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.who b { font-weight: 800; }
+.who small { color: var(--dim); font-size: 15px; font-variant-numeric: tabular-nums; }
+
+.first { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: end; }
+.first li { position: relative; display: grid; justify-items: center; gap: 12px; text-align: center; }
+.first li .who { width: 100%; }
+.first .face { --f: clamp(84px, 11vw, 136px); border: 5px solid var(--color); }
+.first li:first-child { order: 2; }
+.first li:nth-child(2) { order: 1; }
+.first li:nth-child(3) { order: 3; }
+.first li:first-child .face { --f: clamp(104px, 15vw, 188px); }
+.first .icon { --s: 48px; position: absolute; z-index: 1; top: -14px; left: calc(50% - 24px); }
+.first .who b { font-size: 18px; }
+
+.others { display: grid; gap: 4px; }
+.others li { display: grid; grid-template-columns: 1.6em 44px minmax(0, 1fr); gap: 12px; align-items: center; padding: 4px 8px; border-radius: 6px; }
+.others li:hover { background: #ffffff12; }
+.others .who { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.others .who small { flex: none; }
+.place { color: var(--dim); font: 400 22px/1 "Jersey 25", Nunito, sans-serif; text-align: right; }
+@media (max-width: 900px) { .podium { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { .first .icon { --s: 32px; left: calc(50% - 16px); } .first .who b { font-size: 16px; } .who small { font-size: 14px; } #best-tabs, #days-tabs { flex-wrap: wrap; } #best-tabs button, #days-tabs button { flex: 1 0 28%; } }

@@ -5,3 +5,6 @@
 .day i { width: 100%; min-height: 2px; background: var(--soul); border-radius: 4px 4px 0 0; }
 .day.best b { font-size: 14px; white-space: nowrap; }
 .days-foot { display: flex; justify-content: space-between; margin-top: 6px; font-size: 14px; color: var(--dim); }
+.days.hours { height: 140px; }
+.days.hours .day { max-width: none; }
+.day.best i { background: var(--gold); }

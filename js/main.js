@@ -6,13 +6,18 @@ import { startTips } from "./tips.js";
 import * as title from "./parts/title.js";
 import * as graves from "./parts/graves.js";
 import * as numbers from "./parts/numbers.js";
+import * as best from "./parts/best.js";
+import * as search from "./parts/search.js";
+import * as averages from "./parts/averages.js";
+import * as hours from "./parts/hours.js";
+import * as fields from "./parts/fields.js";
 import * as days from "./parts/days.js";
 import * as colors from "./parts/colors.js";
 import * as monsters from "./parts/monsters.js";
 import * as lists from "./parts/lists.js";
 import * as table from "./parts/table.js";
 
-const PARTS = { title, graves, numbers, days, colors, monsters, lists, table };
+const PARTS = { title, graves, numbers, averages, best, search, days, hours, colors, fields, monsters, lists, table };
 
 const tabs = document.getElementById("tabs");
 let stats;

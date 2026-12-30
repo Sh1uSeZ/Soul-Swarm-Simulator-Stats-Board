@@ -37,8 +37,23 @@ Never put the key in a file or in a message. If somebody saw it, delete it on th
 | One part of the page | its file in `js/parts/` and in `css/` |
 | Names of souls, monsters, items | `data/names.json` |
 | Pictures | `img/`, and `img/icons.json` says which picture is where |
+| The best players lists | `BEST_LISTS` in `js/config.js` |
 | How often it updates | `cron` in `.github/workflows/update.yml` |
 | What is read from Roblox | `scripts/settings.mjs` |
+
+## Players on the page
+
+- **Best players:** the display name and the round Roblox picture of the 10 best players of every list.
+- **Find a player:** the username, display name, tombs with soul levels, gear and numbers of everybody who left the game once. Only things from the game.
+
+Everybody on the internet can see this.
+
+- **A player does not want it:** in the game, Settings > "Show me on the stats website". They are gone the next time they leave.
+
+- **Take one player off:** in Studio open `ServerScriptService.GameServer.GlobalStats`, write their UserId into `HIDDEN` and publish the game. They are gone from the website after about two hours.
+- **Turn it off for everybody:** `SHOW_BEST = false` in the same script. No new cards are saved then.
+- A player who uses `/resetdata` is taken off by itself.
+- Names, pictures and cards are in the folder `players/`. It is made new every hour and is never saved on GitHub, so no old names stay behind.
 
 `data/latest.json` and `data/history.json` are written by the robot. Don't edit them.
 

@@ -44,18 +44,18 @@
    "QuestsDone": 2
   },
   "2026-12-30": {
-   "Ecto_All": 49310,
-   "Ecto_Green": 10951,
-   "Ecto_White": 6664,
-   "Ecto_Blue": 16985,
-   "FragmentsEarned": 85467,
-   "SoulsSpent": 73250,
-   "MobsBeaten": 42,
-   "BlocksDug": 18146,
+   "Ecto_All": 103217,
+   "Ecto_Green": 24620,
+   "Ecto_White": 15928,
+   "Ecto_Blue": 33129,
+   "FragmentsEarned": 200058,
+   "SoulsSpent": 183250,
+   "MobsBeaten": 83,
+   "BlocksDug": 35250,
    "Visits": 12,
    "NewPlayers": 1,
-   "MinutesPlayed": 119,
-   "QuestsDone": 25
+   "MinutesPlayed": 174,
+   "QuestsDone": 38
   }
  }
 }

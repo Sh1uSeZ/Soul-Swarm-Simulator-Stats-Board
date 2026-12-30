@@ -38,8 +38,13 @@ Never put the key in a file or in a message. If somebody saw it, delete it on th
 | Names of souls, monsters, items | `data/names.json` |
 | Pictures | `img/`, and `img/icons.json` says which picture is where |
 | The best players lists | `BEST_LISTS` in `js/config.js` |
+| Soulipedia: words and layout | `js/soulipedia/` and `css/soulipedia.css` |
+| Soulipedia: the facts | `data/soulipedia.json`. It is made from the game's data, so change the game first and then make it new |
+| Soulipedia: photos of fields and people | `img/wiki/` |
 | How often it updates | `cron` in `.github/workflows/update.yml` |
 | What is read from Roblox | `scripts/settings.mjs` |
+
+**Soulipedia** has its own address for every page, like `#soulipedia/souls/Zombie`, so you can share a link. It never says where the secret places are, only hints.
 
 ## Players on the page
 

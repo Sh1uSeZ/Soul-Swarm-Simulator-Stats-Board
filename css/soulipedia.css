@@ -1,0 +1,110 @@
+/* Soulipedia: the menu, the lists and the page of one thing */
+[hidden] { display: none !important; }
+.tabs a { display: grid; place-items: center; min-height: 44px; padding: 0 clamp(9px, 2vw, 18px); border-radius: 6px; color: var(--dim); font: 400 18px "Jersey 25", Nunito, sans-serif; text-decoration: none; white-space: nowrap; }
+.tabs a[aria-current] { background: var(--bone); color: #1a1326; }
+a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
+#wiki-top { padding-bottom: clamp(24px, 3vw, 40px); }
+#wiki-top .find { margin-top: 20px; }
+#wiki-found { position: absolute; z-index: 5; left: 0; right: 0; padding: 4px; border-radius: 8px; background: #1a1326; }
+#wiki-found:empty { display: none; }
+#wiki-found a { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: center; padding: 6px 8px; border-radius: 6px; color: var(--ink); text-decoration: none; }
+#wiki-found a:hover, #wiki-found a:focus-visible { background: var(--night); }
+#wiki-found .icon, #wiki-found img { --s: 40px; width: 40px; height: 40px; object-fit: cover; border-radius: 6px; }
+#wiki-found small { display: block; color: var(--dim); font-size: 14px; }
+#wiki-found p { padding: 8px; color: var(--dim); }
+
+.wiki { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; min-height: 80vh; }
+#wiki-menu { position: sticky; top: 16px; display: grid; gap: 2px; }
+#wiki-menu a { padding: 8px 12px; border-radius: 6px; color: var(--dim); font-weight: 700; line-height: 1.3; text-decoration: none; }
+#wiki-menu a:hover { color: var(--ink); background: var(--night); }
+#wiki-menu a[aria-current] { background: var(--bone); color: #1a1326; }
+
+#wiki-page h2 { font-size: clamp(32px, 4.5vw, 46px); overflow-wrap: anywhere; }
+#wiki-page .lead { margin: 8px 0 12px; font-size: 18px; }
+#wiki-page .back { margin-bottom: 4px; font-size: 15px; }
+#wiki-page .back a::before { content: "\2190\00a0"; }
+#wiki-page a { color: var(--ink); text-underline-offset: 3px; text-decoration-color: var(--soul); }
+#wiki-page .made { margin-top: 32px; color: var(--dim); font-size: 14px; }
+.wiki-part { margin-top: 28px; }
+.wiki-part h3 { margin: 0 0 8px; font: 400 26px/1.15 "Jersey 25", Nunito, sans-serif; }
+.wiki-part > p { margin-bottom: 10px; color: var(--dim); }
+.wiki-part p + .things { margin-top: 6px; }
+.wiki-part .things + p { margin-top: 12px; }
+
+/* a name with its small picture */
+.thing { display: inline-flex; gap: 8px; align-items: center; min-height: 32px; font-weight: 700; line-height: 1.2; vertical-align: middle; }
+#wiki-page a.thing { text-decoration: none; }
+#wiki-page a.thing:hover span:last-child { text-decoration: underline; text-decoration-color: var(--soul); }
+.thing img { width: 32px; height: 32px; object-fit: cover; border-radius: 6px; }
+.thing .gear-picture, .tile .gear-picture, .box .gear-picture { image-rendering: auto; }
+.things { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.path { display: inline-flex; gap: 5px; align-items: center; }
+.path .drop, .box dt .drop { display: inline-block; margin-right: 4px; width: 12px; height: 15px; vertical-align: -2px; }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+.tile { display: flex; flex-direction: column; align-items: center; padding: 12px 6px; border-radius: 8px; background: var(--night); line-height: 1.25; text-align: center; }
+#wiki-page .tile, #wiki-page .photos a { text-decoration: none; }
+.tile:hover, .photos a:hover { background: var(--dusk); }
+.tile .icon { --s: 64px; margin-bottom: 6px; }
+.tiles.monsters { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.tiles.monsters .icon, .tiles.gear .icon { --s: 96px; }
+.tiles.items .icon { --s: 48px; }
+.tile small, .photos small { color: var(--dim); font-size: 14px; }
+.photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.photos a { padding-bottom: 10px; border-radius: 8px; overflow: hidden; background: var(--night); line-height: 1.3; }
+.photos img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 8px; }
+.photos.people img { aspect-ratio: 1; }
+.photos.people { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+.photos b, .photos small { display: block; padding: 0 12px; }
+
+/* the box with the numbers, at the right like in a real encyclopedia */
+.entry { display: flow-root; }
+.box { float: right; width: 300px; margin: 0 0 20px 32px; padding: 16px; border-radius: 10px; background: var(--night); }
+.box > .icon { --s: 128px; display: block; margin: 0 auto 12px; }
+.box.big > .icon { --s: 192px; }
+.box > img { display: block; width: calc(100% + 32px); margin: -16px -16px 12px; border-radius: 10px 10px 0 0; }
+.box dl { margin: 0; }
+.box dl div { display: flex; justify-content: space-between; gap: 16px; padding: 5px 0; }
+.box dl div + div { border-top: 1px solid var(--line); }
+.box dt { color: var(--dim); }
+.box dd { margin: 0; font-weight: 700; text-align: right; }
+.box.wide { width: 380px; }
+.skill + .skill { margin-top: 12px; }
+
+.facts { border-collapse: collapse; font-size: 16px; }
+.entry .wiki-part .scroll { overflow-x: auto; }
+.facts th { padding: 4px 24px 4px 0; color: var(--dim); font-size: 14px; font-weight: 700; text-align: left; white-space: nowrap; }
+.facts td { padding: 6px 24px 6px 0; border-top: 1px solid var(--line); text-align: left; vertical-align: middle; white-space: normal; font-variant-numeric: tabular-nums; }
+.facts td:first-child { white-space: nowrap; }
+#wiki-page .facts :is(th, td) { position: static; background: none; }
+.facts td small { display: block; color: var(--dim); font-size: 13px; }
+.quests { margin: 0; padding: 0; list-style: none; }
+
+.quests > li { display: flow-root; padding: 14px 0; border-top: 1px solid var(--line); }
+.quests h4 { margin: 0; font-size: 18px; line-height: 1.3; }
+.quests h4 small { margin-left: 10px; color: var(--gold); font-size: 14px; }
+.quests ul, .does { margin: 4px 0 8px; padding-left: 20px; }
+.steps, .hints { margin: 0; padding-left: 24px; }
+.steps li, .hints li { margin-bottom: 8px; padding-left: 6px; max-width: 62ch; }
+.hints { font-size: 19px; }
+.prices summary { min-height: 44px; padding: 10px 0; cursor: pointer; font-weight: 700; }
+
+@media (max-width: 600px) { .tabs a { flex: 1; } }
+@media (max-width: 900px) {
+  .wiki { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 16px; }
+  #wiki-menu { position: static; display: flex; gap: 4px; margin-inline: -16px; padding-inline: 16px; overflow-x: auto; scrollbar-width: none; }
+  #wiki-menu a { display: grid; place-items: center; min-height: 44px; flex: none; }
+}
+@media (max-width: 700px) {
+  .box, .box.wide { float: none; width: auto; margin: 12px 0 20px; }
+  .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tiles.monsters, .tiles.gear, .photos, .photos.people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .photos b, .photos small { padding: 0 8px; }
+  .facts { font-size: 15px; }
+  .facts th, .facts td { padding-right: 12px; }
+  .facts th, .facts td:first-child { white-space: normal; }
+  #wiki-page .facts :is(th, td):first-child { min-width: 96px; }
+  .facts .things { gap: 2px 14px; }
+  .facts .thing { gap: 5px; }
+  .facts .thing .icon, .facts .thing img { --s: 26px; width: 26px; height: 26px; }
+}

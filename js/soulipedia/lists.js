@@ -1,0 +1,57 @@
+// The page of every category: all souls, all monsters ... One function for each.
+import { book, chance, full, href, join, link, part, pathTag, photo, pic, prize, safe, souls, table, wishes } from "./words.js";
+
+const RARITIES = ["Common", "Uncommon", "Rare", "Epic", "Legendary"], PATHS = ["Nature", "Death", "Holy"];
+const all = (kind, fits = () => true) => Object.entries(book[kind]).filter(([, thing]) => fits(thing));
+const tile = (kind, [id, thing], small = "") => `<a class="tile" href="${href(kind, id)}">${pic(kind, id)}<b>${safe(thing.Name.replace(/(?<!^Lost) Soul$/, ""))}</b>${small ? `<small>${small}</small>` : ""}</a>`;
+const tiles = (kind, list, small = () => "") => (list.length ? `<div class="tiles ${kind}">${list.map((entry) => tile(kind, entry, small(entry[1], entry[0]))).join("")}</div>` : "");
+
+export const CATEGORIES = {
+  souls: { name: "Souls", text: "Your helpers. Each one lives in a tomb, digs for you and has its own skill.", draw: () => RARITIES.map((rarity) => part(rarity, tiles("souls", all("souls", (soul) => soul.Rarity === rarity), (soul) => pathTag(soul.Path)))).join("") },
+  skills: { name: "Skills", text: "Souls drop skill tokens while they dig. Pick one up to use the skill. Skills get 5% stronger with every level of the soul.", draw: () => table(["Skill", "What it does", "Souls with it"], all("skills").sort((a, b) => a[1].Name.localeCompare(b[1].Name)).map(([id, skill]) => [link("skills", id), safe(skill.Text), join(skill.Souls.map((soul) => link("souls", soul)))])) },
+  monsters: { name: "Monsters", text: "They guard the fields behind the gates. Every one drops souls, items and sometimes a soul lantern.", draw: () => PATHS.map((path) => part(`${path} path`, tiles("monsters", all("monsters", (monster) => monster.Path === path).sort((a, b) => a[1].Tier - b[1].Tier), (monster) => `${full(monster.Health)} health<br>${safe(monster.Homes[0][0])}`))).join("") + part("Bosses", tiles("monsters", all("monsters", (monster) => monster.Boss), (monster) => `${full(monster.Health)} health`)) },
+  fields: { name: "Fields", text: "Where you dig for ectoplasm. A field behind a gate opens when enough souls live in your tombs.", draw: () => PATHS.map((path) => part(`${path} path`, `<div class="photos">${all("fields", (field) => field.Path === path).sort((a, b) => a[1].Tier - b[1].Tier).map(([id, field]) => `<a href="${href("fields", id)}">${photo(field.Picture, "")}<b>${safe(field.Name)}</b><small>${field.Need ? `Opens with ${field.Need} souls` : "Open from the start"}</small></a>`).join("")}</div>`)).join("") },
+  items: { name: "Items", text: "What you find, and what it is good for.", draw: () => [["Material", "For crafting"], ["Memory", "Memories"], ["Use", "Things you can use"]].map(([kind, title]) => part(title, tiles("items", all("items", (item) => item.Kind === kind)), kind === "Memory" ? "Give them to a soul. It gets XP and goes up in level." : "")).join("") },
+  npcs: { name: "People and quests", text: "Everybody who has a job for you.", draw: () => `<div class="photos people">${all("npcs").map(([id, person]) => `<a href="${href("npcs", id)}">${photo(person.Picture, "")}<b>${safe(person.Name)}</b><small>${safe(person.Title)}</small><small>${[person.Quests.length && `${person.Quests.length} quests`, person.Repeat && "quests that repeat"].filter(Boolean).join(" and ") || "No quests yet"}</small></a>`).join("")}</div>` },
+  gear: { name: "Tools, bags and clothes", text: "What the shops sell. Better gear digs more, carries more or helps your souls.", draw: () => [["Tool", "Tools"], ["Bag", "Bags"], ["Wear", "Clothes"]].map(([kind, title]) => part(title, tiles("gear", all("gear", (gear) => gear.Kind === kind).sort((a, b) => a[1].Price - b[1].Price), (gear) => (gear.Price ? `${full(gear.Price)} souls` : "You start with it")))).join("") },
+  crafting: { name: "Crafting", text: "The cauldron is at your home. A soul lantern turns a Lost Soul into the soul on the lantern.", draw: crafting },
+  wishes: { name: "Wish Shop", text: "It takes only Refined Wishes. Monsters drop them, badges give them, and secret places hide some.", draw: wishShop },
+  badges: { name: "Badges", text: "They count by themselves. Every new step gives Refined Wishes and a bonus that stays. The bonus under a step is what you have in all.", draw: badges },
+  travel: { name: "Getting around", text: "Slingshots, cannons, jump boards and teleporters. A golden one is open for you, a white one tells you how many souls it needs.", draw: () => table(["What", "Brings you to", "Souls you need"], book.travel.map((way) => [way.Kind, book.fields[way.To] ? link("fields", way.To) : safe(way.To), way.Need || "None"])) },
+  secrets: { name: "Secret places", text: `There are 10 secret places. Nobody here will tell you where they are, but here are some hints.`, draw: () => `<ol class="hints">${book.hints.map((hint) => `<li>${safe(hint)}</li>`).join("")}</ol>${part("The big prize", `<p>${safe(book.SecretPrize)}</p>`)}` },
+};
+
+function crafting() {
+  const lanterns = RARITIES.map((rarity) => part(`${rarity} lanterns`, recipes(all("souls", (soul) => soul.Rarity === rarity && soul.Recipe && soul.Name !== "Lost Soul").map(([id, soul]) => [link("souls", id), soul.Recipe])))).join("");
+  const { Prices, Last } = book.LostSoul;
+  return part("Lost Soul", `<details class="prices"><summary>All ${Prices.length} prices</summary>${table(["Lost Soul", "Price"], [...Prices.map((price, index) => [`Number ${index + 1}`, souls(price)]), [`Number ${Prices.length + 1} and later`, souls(Last)]])}</details>`, `The first costs ${full(Prices[0])} souls. Every one you make costs more than the one before, and the price never goes down.`)
+    + lanterns
+    + part("Things to use", recipes(all("items", (item) => item.From.Recipe).map(([id, item]) => [link("items", id, item.From.Recipe.Amount > 1 ? `${item.From.Recipe.Amount} ` : ""), item.From.Recipe])))
+    + part("Taking a soul apart", table(["Soul", "You get"], all("souls", (soul) => soul.Breaks).map(([id, soul]) => [link("souls", id), join(soul.Breaks.map((other) => link("souls", other)))])), "Some souls can be split into two others.");
+}
+const recipes = (list) => (list.length ? table(["You get", "You need", "Price"], list.map(([what, recipe]) => [what, join([...recipe.Items.map(([id, amount]) => link("items", id, `${amount} `)), ...(recipe.Souls ?? []).map((id) => link("souls", id))]), souls(recipe.Price)])) : "");
+
+function wishShop() {
+  return part("What it sells", table(["Offer", "Inside", "Price"], book.wishes.map((offer) => [`<b>${safe(offer.Name)}</b>`, offer.Give ? join(offer.Give.map(([id, amount]) => prize(id, amount))) : `One of these lanterns:${join(offer.Souls.map((id) => link("souls", id)))}`, wishes(offer.Price)])))
+    + part("Who drops Refined Wishes", table(["Monster", "Always", "Chance for one more"], book.wishFrom.map(([id, more, , sure]) => [link("monsters", id), sure ?? "", more ? chance(more) : ""])))
+    + part("From badges", table(["Step", "Refined Wishes"], book.BadgeTiers.map((tier, index) => [tier, book.BadgeWishes[index]])));
+}
+
+function badges() {
+  const row = (badge) => [badge.Field ? link("fields", badge.Name) : `<b>${safe(badge.Name)}</b>`, `${safe(badge.Text)}`, ...badge.Goals.map((goal, index) => `${badge.Minutes ? played(goal) : short(goal)}<small>+${chance(badge.Gives[index])}</small>`), safe(badge.What)];
+  const heads = ["Badge", "Counts", ...book.BadgeTiers, "Bonus for"];
+  return part("Big badges", table(heads, book.badges.filter((badge) => !badge.Field).map(row))) + part("Field badges", table(heads, book.badges.filter((badge) => badge.Field).map(row)));
+}
+const played = (minutes) => (minutes < 60 ? `${minutes} min` : minutes < 1440 ? `${minutes / 60} hours` : `${minutes / 1440} day${minutes === 1440 ? "" : "s"}`);
+function short(amount) {
+  for (const [size, letter] of [[1e15, "Qa"], [1e12, "T"], [1e9, "B"], [1e6, "M"], [1e3, "K"]]) if (amount >= size) return `${Number((amount / size).toFixed(1))}${letter}`;
+  return full(amount);
+}
+
+export function start() {
+  const steps = ["Swing your tool in a field. You collect <b>ectoplasm</b>, and sometimes an item.", "Go home and turn your ectoplasm into <b>souls</b>. That is the money.", "Make a <b>Lost Soul</b> in your cauldron and put it into a tomb. It digs for you.", "Use a <b>soul lantern</b> on it, and it becomes a new soul with its own skill.", "More souls in your tombs open more <b>gates</b>, with better fields and stronger monsters."];
+  const gates = [...new Set(Object.values(book.fields).map((field) => field.Need))].sort((a, b) => a - b);
+  return `${part("How the game works", `<ol class="steps">${steps.map((step) => `<li>${step}</li>`).join("")}</ol>`)}
+    ${part("What opens when", table(["Souls in your tombs", "Fields"], gates.map((souls) => [souls || "From the start", join(Object.entries(book.fields).filter(([, field]) => field.Need === souls).map(([id]) => link("fields", id)))])))}
+    ${part("Levels of your souls", `<p>A soul goes up to level ${book.MaxLevel}. Every level gives it ${chance(book.PerLevel.Carry)} more to carry home, ${chance(book.PerLevel.Collect)} more ectoplasm, ${chance(book.PerLevel.Energy)} more energy and ${chance(book.PerLevel.Attack)} more attack.</p>`)}`;
+}

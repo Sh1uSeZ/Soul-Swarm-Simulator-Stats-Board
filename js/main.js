@@ -3,6 +3,7 @@
 import { load } from "./data.js";
 import { PERIODS } from "./config.js";
 import { startTips } from "./tips.js";
+import { startPages } from "./pages.js";
 import * as title from "./parts/title.js";
 import * as graves from "./parts/graves.js";
 import * as numbers from "./parts/numbers.js";
@@ -38,6 +39,8 @@ tabs.addEventListener("click", (event) => {
   draw();
   tabs.querySelector(`[data-period="${period}"]`).focus();
 });
+
+startPages(); // World stats or Soulipedia
 
 try {
   stats = await load();

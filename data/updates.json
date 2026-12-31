@@ -7,7 +7,7 @@
       {"Kind": "New", "Text": "World event by day: The Giant Pumpkin. Dig in the Pumpkin Patch until it is full and pops."},
       {"Kind": "New", "Text": "World event by night: Keep the Light. Light all the candles on Candle Hill before the wind blows them out. Win all 3 rounds and everybody gets 50% more white ectoplasm for 1 minute."},
       {"Kind": "New", "Text": "On some rare nights the sky turns violet and Shooting Stars fall on the fields. Dig next to them together."},
-      {"Kind": "Better", "Text": "Items on blocks are easy to spot: the item floats above its block, and the block has a golden edge."},
+      {"Kind": "Balance", "Text": "Blocks in better fields last longer: 8 digs in the first fields, then 12, 16, 20 and 24."},
       {"Kind": "Better", "Text": "3 digs get the item out, and with some luck you get 2 or even 3 of it."},
       {"Kind": "New", "Text": "The Gem Shop is here, with 3 passes and 6 packs.", "Link": "soulipedia/shop"},
       {"Kind": "New", "Text": "The Sentient Soul: a friend that follows you and picks up tokens. Every 5th skill token it picks up works twice.", "Link": "soulipedia/shop"},

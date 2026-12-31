@@ -36,7 +36,7 @@ export const ENTRIES = {
 
   fields(field, id) {
     return box(photo(field.Picture, field.Name), [["Path", pathTag(field.Path)], ["Souls you need", need(field.Need)], ...Object.entries(field.Colors).map(([color, share]) => [`${drop(COLORS[color])} ${color}`, chance(share)])], "wide")
-      + part("Hidden in the ground", join(field.Items.map((item) => link("items", item))), `Up to ${book.MaxItems} blocks have an item on top. Dig one ${book.ItemAfter} times to get it. Bigger tools are faster.`)
+      + part("Hidden in the ground", join(field.Items.map((item) => link("items", item))), `Up to ${book.MaxItems} blocks have an item on top. Dig one ${book.ItemAfter} times to get 1 to 3 of it. Bigger tools are faster.`)
       + part("Monsters", field.Monsters.length ? join(field.Monsters.map(([monster, amount]) => link("monsters", monster, `${amount} `))) : "<p>None. It is quiet here.</p>")
       + part("Small finds", table(["Item", `Every ${book.RollEvery} digs`, ""], field.Finds.map(([item, odds]) => [link("items", item), chance(odds), oneIn(odds)])), "Any other block can hold one of these.")
       + part("Ways to get here", ways(id));

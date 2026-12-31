@@ -1,0 +1,92 @@
+[
+  {
+    "Date": "2026-12-31",
+    "Title": "Harder recipes, stronger blessings",
+    "Changes": [
+      {"Kind": "New", "Text": "The Gem Shop is here, with 3 passes and 6 packs.", "Link": "soulipedia/shop"},
+      {"Kind": "New", "Text": "The Sentient Soul: a friend that follows you and picks up tokens. Every 5th skill token it picks up works twice.", "Link": "soulipedia/shop"},
+      {"Kind": "New", "Text": "5 Roblox badges for your profile, like First Soul and First Boss."},
+      {"Kind": "New", "Text": "A soul lantern now works on any tomb with a soul in it, not only on a Lost Soul. The tomb keeps its level."},
+      {"Kind": "New", "Text": "Rattle Bones can drop a Skull. The chance is 10%.", "Link": "soulipedia/monsters/Skeleton"},
+      {"Kind": "New", "Text": "Full Moon and Bone Army tokens can also come from fights."},
+      {"Kind": "New", "Text": "This page, a page for the Gem Shop and a start page with pictures in Soulipedia.", "Website": true},
+      {"Kind": "Better", "Text": "The menu stays at the top, World stats has buttons to jump to a part, and Soulipedia can show the souls of one path.", "Website": true},
+      {"Kind": "Balance", "Text": "Lantern recipes need more items, from 2 times as many for a Common soul to 6 times as many for a Legendary. The prices in souls are the same.", "Link": "soulipedia/crafting"},
+      {"Kind": "Balance", "Text": "A block with an item on top needs 5 digs instead of 3."},
+      {"Kind": "Balance", "Text": "Helper items, and the Gravedigger Helmet, Bat Boots, Ghost Pouch and Soul Jewels, need more items too."},
+      {"Kind": "Balance", "Text": "Death and Nature Blessing last 10 seconds instead of 5 and give 10% per stack instead of 5%. Shine gives 2% instead of 1%.", "Link": "soulipedia/skills"},
+      {"Kind": "Balance", "Text": "Weak Spot gives +30% critical chance on top of your own."},
+      {"Kind": "Balance", "Text": "5 more quests of the Professor ask for different souls in your tombs.", "Link": "soulipedia/npcs/Professor"},
+      {"Kind": "Fixed", "Text": "Stacks no longer jump from x4 to x1. Every token adds one and starts the time again for all of them."},
+      {"Kind": "Removed", "Text": "The Moth Soul left the graveyard. If you had one, it is a Crow Soul now, and the tomb keeps its level."}
+    ]
+  },
+  {
+    "Date": "2026-12-30",
+    "Title": "Find anything, find anybody",
+    "Changes": [
+      {"Kind": "New", "Text": "Soulipedia, with every soul, monster, field, item and quest.", "Link": "soulipedia", "Website": true},
+      {"Kind": "New", "Text": "Search for a player and see their graveyard, gear and numbers.", "Website": true},
+      {"Kind": "New", "Text": "Lists of the best players.", "Website": true},
+      {"Kind": "New", "Text": "A recipe can use a soul that lives in one of your tombs. The tomb turns into a Lost Soul and keeps its level."},
+      {"Kind": "New", "Text": "Press an item in a recipe or in your bag to see where to find it."},
+      {"Kind": "New", "Text": "Slingshots, cannons, jump boards and teleporters glow gold when they are open for you.", "Link": "soulipedia/travel"},
+      {"Kind": "Better", "Text": "The bag and the quest book fit better on phones."}
+    ]
+  },
+  {
+    "Date": "2026-12-29",
+    "Title": "Better on phones",
+    "Changes": [
+      {"Kind": "New", "Text": "This website, with numbers from every player. They are new every hour.", "Website": true},
+      {"Kind": "New", "Text": "On a phone, touch the screen anywhere to swing your tool."},
+      {"Kind": "New", "Text": "A shift lock button for phones."},
+      {"Kind": "Better", "Text": "Buttons, windows and letters have the right size on every screen."}
+    ]
+  },
+  {
+    "Date": "2026-12-28",
+    "Title": "Three big houses",
+    "Changes": [
+      {"Kind": "New", "Text": "The Nature, Death and Holy shops moved into houses with two floors."},
+      {"Kind": "Balance", "Text": "Every level gives a soul 5% more ectoplasm, 10% more to carry home, 5% more energy and 2% more attack."},
+      {"Kind": "Balance", "Text": "Levels 5, 10 and 15 are harder to pass."},
+      {"Kind": "Fixed", "Text": "Closed the gaps in the ground."}
+    ]
+  },
+  {
+    "Date": "2026-12-27",
+    "Title": "Souls learn by themselves",
+    "Changes": [
+      {"Kind": "New", "Text": "Souls get XP from digging, from their tokens and from monsters."},
+      {"Kind": "Better", "Text": "Souls walk through walls like real ghosts, so they never get stuck."}
+    ]
+  },
+  {
+    "Date": "2026-12-26",
+    "Title": "The new soul tree",
+    "Changes": [
+      {"Kind": "New", "Text": "Souls can grow and join into bigger ones, up to Legendary.", "Link": "soulipedia/crafting"},
+      {"Kind": "New", "Text": "The level belongs to the tomb. A new soul in it starts with that level."},
+      {"Kind": "New", "Text": "Tier 3 monsters."}
+    ]
+  },
+  {
+    "Date": "2026-12-25",
+    "Title": "Wishes and bosses",
+    "Changes": [
+      {"Kind": "New", "Text": "Refined Wishes and the Wish Shop.", "Link": "soulipedia/wishes"},
+      {"Kind": "New", "Text": "Bosses, badges with bonuses, and secret places.", "Link": "soulipedia/secrets"},
+      {"Kind": "New", "Text": "Critical hits, and skills that stack."},
+      {"Kind": "New", "Text": "Tier 2 monsters."}
+    ]
+  },
+  {
+    "Date": "2026-12-24",
+    "Title": "The first monsters",
+    "Changes": [
+      {"Kind": "New", "Text": "Monsters guard the fields, and your souls help you fight."},
+      {"Kind": "New", "Text": "Up to 30 souls. A tired soul runs home and sleeps in front of its tomb."}
+    ]
+  }
+]

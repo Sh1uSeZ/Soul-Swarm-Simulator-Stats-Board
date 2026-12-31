@@ -40,11 +40,29 @@ Never put the key in a file or in a message. If somebody saw it, delete it on th
 | The best players lists | `BEST_LISTS` in `js/config.js` |
 | Soulipedia: words and layout | `js/soulipedia/` and `css/soulipedia.css` |
 | Soulipedia: the facts | `data/soulipedia.json`. It is made from the game's data, so change the game first and then make it new |
+| **The change log (Updates)** | `data/updates.json` |
 | Soulipedia: photos of fields and people | `img/wiki/` |
 | How often it updates | `cron` in `.github/workflows/update.yml` |
 | What is read from Roblox | `scripts/settings.mjs` |
 
 **Soulipedia** has its own address for every page, like `#soulipedia/souls/Zombie`, so you can share a link. It never says where the secret places are, only hints.
+
+## Add something to the change log
+
+Open `data/updates.json` and put a new day at the top, after the first `[`:
+
+```
+  {
+    "Date": "2027-01-05",
+    "Title": "A short name for this update",
+    "Changes": [
+      { "Kind": "New", "Text": "What players will notice." },
+      { "Kind": "Fixed", "Text": "What works again.", "Link": "soulipedia/monsters/Skeleton" }
+    ]
+  },
+```
+
+`Kind` is New, Better, Balance, Fixed or Removed. `Link` is the part of an address after the `#`, and you can leave it out. Write `"Website": true` when it is about the website. Don't write codes or secret places here, everybody can read it.
 
 ## Players on the page
 

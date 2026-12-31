@@ -20,6 +20,14 @@ async function load() {
   for (const [id, person] of Object.entries(book.npcs)) for (const quest of person.Quests) words.push({ kind: "npcs", id, text: quest.Name.toLowerCase(), quest: quest.Name });
   at("wiki-search").addEventListener("input", look);
   at("wiki-form").addEventListener("submit", (event) => { event.preventDefault(); at("wiki-found").querySelector("a")?.click(); });
+  // the path buttons over a list
+  at("wiki-page").addEventListener("click", (event) => {
+    const path = event.target.dataset.path;
+    if (path === undefined) return;
+    for (const button of event.target.parentElement.children) button.setAttribute("aria-pressed", button === event.target);
+    for (const tile of at("wiki-page").querySelectorAll("[data-of]")) tile.hidden = Boolean(path) && tile.dataset.of !== path;
+    for (const section of at("wiki-page").querySelectorAll(".wiki-part")) section.hidden = !section.querySelector("[data-of]:not([hidden])");
+  });
   at("wiki-found").addEventListener("click", (event) => { if (event.target.closest("a")) { at("wiki-search").value = ""; look(); } });
 }
 
@@ -39,8 +47,15 @@ export async function show(kind, id) {
   at("wiki-page").innerHTML = thing
     ? `<p class="back"><a href="${href(kind)}">${category.name}</a></p><h2>${safe(thing.Name)}</h2><div class="entry">${ENTRIES[kind](thing, id)}</div>`
     : category ? `<h2>${category.name}</h2><p class="lead">${category.text}</p>${category.draw()}`
-      : `<h2>Welcome to Soulipedia</h2><p class="lead">Pick something on the list, or search for a name.</p>${start()}<p class="made">From the game on ${new Date(`${book.Made}T12:00`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}. Numbers can change with updates.</p>`;
+      : `<h2>Welcome to Soulipedia</h2><p class="lead">Pick a picture, or search for a name.</p>${start()}<p class="made">From the game on ${new Date(`${book.Made}T12:00`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}. Numbers can change with updates.</p>`;
+  if (thing) at("wiki-page").insertAdjacentHTML("beforeend", next(kind, id));
   document.title = `${thing?.Name ?? category?.name ?? "Soulipedia"}${category ? " | Soulipedia" : ""}`;
   at("wiki-menu").querySelector("[aria-current]")?.scrollIntoView({ block: "nearest", inline: "center" });
-  if (category) scrollTo({ top: Math.min(scrollY, at("wiki").offsetTop) });
+}
+
+// the one before and the one after it, at the bottom of a page
+function next(kind, id) {
+  const ids = Object.keys(book[kind]), here = ids.indexOf(id);
+  const to = (other, text) => (other ? `<a href="${href(kind, other)}"><small>${text}</small>${safe(nameOf(kind, other))}</a>` : "");
+  return `<nav class="next" aria-label="More ${CATEGORIES[kind].name.toLowerCase()}">${to(ids[here - 1], "Before")}${to(ids[here + 1], "Next")}</nav>`;
 }

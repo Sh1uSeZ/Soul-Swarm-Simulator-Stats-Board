@@ -4,6 +4,7 @@ import { load } from "./data.js";
 import { PERIODS } from "./config.js";
 import { startTips } from "./tips.js";
 import { startPages } from "./pages.js";
+import { startDot } from "./updates.js";
 import * as title from "./parts/title.js";
 import * as graves from "./parts/graves.js";
 import * as numbers from "./parts/numbers.js";
@@ -40,7 +41,8 @@ tabs.addEventListener("click", (event) => {
   tabs.querySelector(`[data-period="${period}"]`).focus();
 });
 
-startPages(); // World stats or Soulipedia
+startPages(); // World stats, Soulipedia or Updates
+startDot().catch(console.error);
 
 try {
   stats = await load();

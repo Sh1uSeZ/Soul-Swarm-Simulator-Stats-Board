@@ -21,17 +21,21 @@
   <link rel="stylesheet" href="css/monsters.css">
   <link rel="stylesheet" href="css/table.css">
   <link rel="stylesheet" href="css/soulipedia.css">
+  <link rel="stylesheet" href="css/updates.css">
 </head>
 <body>
+  <!-- always at the top, on every page -->
+  <div class="band bar">
+    <a class="brand" href="#world" aria-label="Soul Swarm Simulator, start page"><img src="img/logo.png" alt=""><span>Soul Swarm Simulator</span></a>
+    <nav class="tabs" aria-label="Pages" id="pages"><a href="#world" aria-current="page">World stats</a><a href="#soulipedia">Soulipedia</a><a href="#updates">Updates<i id="news-dot" hidden title="Something new"></i></a></nav>
+  </div>
+
   <header class="band top">
-    <div class="bar">
-      <div class="brand"><img src="img/logo.png" alt=""><div>Soul Swarm Simulator<small id="source"></small></div></div>
-      <nav class="tabs" aria-label="Pages" id="pages"><a href="#world" aria-current>World stats</a><a href="#soulipedia">Soulipedia</a></nav>
-      <div class="tabs" role="group" aria-label="Time" id="tabs"></div>
-    </div>
     <div id="stats-top">
+    <div class="when"><div class="tabs" role="group" aria-label="Time" id="tabs"></div><p id="source"></p></div>
     <h1 id="title">Counting souls...</h1>
     <p class="sub" id="subtitle"></p>
+    <nav class="chips" id="jump" aria-label="Jump to"></nav>
     <div id="graves"></div>
     </div>
     <div id="wiki-top" hidden>
@@ -42,12 +46,19 @@
         <div id="wiki-found"></div>
       </div>
     </div>
+    <div id="updates-top" hidden>
+      <h1>Updates</h1>
+      <p class="sub">What changed in the game and on this website, the newest first</p>
+      <div class="chips" id="updates-tabs" role="group" aria-label="Which changes"></div>
+    </div>
   </header>
 
   <main id="wiki" class="band deep wiki" hidden>
     <nav id="wiki-menu" aria-label="Soulipedia"></nav>
     <article id="wiki-page"></article>
   </main>
+
+  <main id="updates-page" class="band deep" hidden></main>
 
   <main id="stats">
     <section class="band deep"><div id="numbers"></div><div id="averages"></div></section>
@@ -110,6 +121,7 @@
     </section>
   </main>
 
+  <button type="button" id="up" hidden>Back to top</button>
   <div id="tip" role="tooltip"></div>
   <noscript><p class="band">This page needs JavaScript to show the numbers.</p></noscript>
   <script type="module" src="js/main.js"></script>

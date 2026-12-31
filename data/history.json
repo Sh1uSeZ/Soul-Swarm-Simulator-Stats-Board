@@ -57,6 +57,16 @@
    "MinutesPlayed": 253,
    "QuestsDone": 44
   },
-  "2026-12-31": {}
+  "2026-12-31": {
+   "Ecto_All": 3439,
+   "Ecto_Green": 2476,
+   "Ecto_White": 410,
+   "Ecto_Blue": 373,
+   "FragmentsEarned": 2140,
+   "MobsBeaten": 4,
+   "BlocksDug": 1547,
+   "Visits": 1,
+   "MinutesPlayed": 3
+  }
  }
 }

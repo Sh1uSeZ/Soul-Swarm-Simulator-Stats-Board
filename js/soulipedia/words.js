@@ -16,6 +16,7 @@ export function pic(kind, id) {
   if (kind === "skills") return icon(`Skill_${id}`);
   if (kind === "items") return icon(`Item_${id}`);
   if (kind === "gear") return gear(id);
+  if (kind === "monoliths") return icon(`Monolith_${id}`);
   if (kind === "monsters") return monster(id);
   return photo(book[kind][id].Picture, "");
 }
@@ -38,6 +39,8 @@ export function prize(id, amount) {
   if (id === "RW") return wishes(amount ?? 1);
   if (id === "Ectoplasm") return `<span class="thing">${icon("ui_Ecto")}<span>${full(amount)} ectoplasm</span></span>`;
   if (id === "Stack") return "";
+  if (id === "Bag") return `<span class="thing">${icon("ui_Backpack")}<span>${chance(amount)} of your bag full of ectoplasm</span></span>`;
+  if (id === "Lantern") return `<span class="thing">${icon("ui_Lantern")}<span>Mystery Lantern (${chance(amount)})</span></span>`;
   const soul = id.match(/^(?:Lantern|Soul)_(.+)$/)?.[1];
   return soul ? link("souls", soul, times, " Lantern") : link("items", id, times);
 }
@@ -53,6 +56,12 @@ export function time(seconds) {
   if (seconds < 5400) return `${Math.round(seconds / 60)} minute${seconds < 90 ? "" : "s"}`;
   return `${Number((seconds / 3600).toFixed(1))} hours`;
 }
+export function long(minutes) { // 90 = 1.5 hours
+  const [amount, word] = minutes < 60 ? [minutes, "minute"] : minutes < 1440 ? [minutes / 60, "hour"] : [minutes / 1440, "day"];
+  return `${Number(amount.toFixed(1))} ${word}${amount === 1 ? "" : "s"}`;
+}
+// "12 badges, 6 of them Silver or better": badges the player needs, by rank
+export const badgeNeed = (needs) => `${needs[0]} badges${needs.slice(1).map((amount, index) => `, ${amount} ${book.BadgeTiers[index + 1]} or better`).join("")}`;
 export const need = (amount) => (amount ? `${amount} souls` : "Nothing, it is open");
 
 // rows of a table: table(["Item", "Chance"], [[a, b], ...])

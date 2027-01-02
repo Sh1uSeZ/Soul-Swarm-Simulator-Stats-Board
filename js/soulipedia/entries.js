@@ -1,9 +1,10 @@
 // The page of one single thing: one soul, one monster ... One function for each kind.
-import { book, box, chance, full, join, link, need, oneIn, part, pathTag, photo, pic, prize, safe, souls, table, time, wishes, COLORS } from "./words.js";
+import { badgeNeed, book, box, chance, full, join, link, long, need, oneIn, part, pathTag, photo, pic, prize, safe, souls, table, time, wishes, COLORS } from "./words.js";
 import { drop } from "../icons.js";
 
 const lead = (text) => (text ? `<p class="lead">${safe(text)}</p>` : "");
 const recipe = (from, note = "") => from && part("Recipe", join([...from.Items.map(([id, amount]) => link("items", id, `${amount} `)), ...(from.Souls ?? []).map((id) => link("souls", id)), from.Price ? souls(from.Price) : ""]), note);
+const byBella = (made, title, note) => made && part(title, join([...made.Items.map(([id, amount]) => link("items", id, `${amount} `)), souls(made.Price)]), note);
 const questLine = ([who, name]) => [link("npcs", who), safe(name)];
 
 export const ENTRIES = {
@@ -43,11 +44,12 @@ export const ENTRIES = {
   },
 
   items(item, id) {
-    const { Hidden, Finds, Monsters, Recipe, Wishes, Quests, Repeat, Secret } = item.From, uses = item.Used;
+    const { Hidden, Finds, Monsters, Recipe, Bella, Wishes, Quests, Repeat, Secret } = item.From, uses = item.Used;
     return box(pic("items", id), [["Kind", { Material: "For crafting", Memory: "Memory", Use: "You can use it" }[item.Kind]], ["XP for a soul", item.XP && full(item.XP)], ["Works for", item.Seconds && time(item.Seconds)]])
       + lead(item.Text)
       + part("Hidden in these fields", Hidden ? join(Hidden.map((field) => link("fields", field))) : "")
       + (Recipe ? recipe(Recipe, `This makes ${Recipe.Amount}.`) : "")
+      + (Bella ? byBella(Bella, "Bella makes it", `${link("npcs", "Bella")} needs ${long(Bella.Minutes)} for ${Bella.Amount > 1 ? Bella.Amount : "one"}. She can do it as ${safe(Bella.Stage)}.`) : "")
       + part("Dropped by monsters", Monsters ? table(["Monster", "Chance", ""], Monsters.map(([monster, odds, coins, sure]) => [link("monsters", monster), sure ? "Always" : odds ? chance(odds) : "", coins ? `${odds ? "and " : ""}in loot coins at ${coins.map(safe).join(", ")}` : odds ? oneIn(odds) : ""])) : "")
       + part("Found while digging", Finds ? table(["Field", `Every ${book.RollEvery} digs`, ""], Finds.map(([field, odds]) => [link("fields", field), chance(odds), oneIn(odds)])) : "")
       + part("Quests that give it", Quests ? table(["From", "Quest", "Amount"], Quests.map((quest) => [...questLine(quest), full(quest[2])])) : "")
@@ -56,7 +58,17 @@ export const ENTRIES = {
       + (Secret ? part("Where", '<p>In a <a href="#soulipedia/secrets">secret place</a>.</p>') : "")
       + part("Lanterns made with it", uses.Souls ? join(uses.Souls.map((soul) => link("souls", soul))) : "")
       + part("Items made with it", uses.Items ? join(uses.Items.map((other) => link("items", other))) : "")
+      + part("Monoliths made with it", uses.Monoliths ? join(uses.Monoliths.map((other) => link("monoliths", other))) : "")
       + part("Clothes that need it", uses.Gear ? join(uses.Gear.map((gear) => link("gear", gear))) : "");
+  },
+
+  monoliths(stone, id) {
+    return box(pic("monoliths", id), [["Price", souls(stone.Price)], ["Circle", `${stone.Radius * 2} studs wide`], ["Blocks grow", `1 dig every ${stone.Every} s`], ["Better block", chance(stone.Luck)], ["You can place", stone.Most]], "big")
+      + lead(stone.Text)
+      + part("Its power", `<p>${safe(stone.Says)}.</p>`)
+      + part("What you need", `<p>${badgeNeed(stone.Badges)}. <a href="#soulipedia/badges">All badges</a></p>`)
+      + part("In the shop", join([souls(stone.Price)]), "The Monolith shop is in the Storm Temple.")
+      + byBella(stone.Made, "Bella makes it too", `For half the souls, but she needs materials and ${long(stone.Made.Minutes)}. You still need the badges. She can do it as ${safe(book.npcs.Bella.Crafts.Stages[stone.Made.Stage - 1].Name)}.`);
   },
 
   npcs(person) {
@@ -66,6 +78,7 @@ export const ENTRIES = {
       + (person.OpensWith ? `<p>Talks to you after you finish "${safe(person.OpensWith[1])}" for ${link("npcs", person.OpensWith[0])}</p>` : "")
       + (person.Quests.length || again ? "" : "<p>No quests yet.</p>")
       + part("Quests", person.Quests.length ? `<ol class="quests">${person.Quests.map((quest) => `<li><h4>${safe(quest.Name)}${quest.Need ? `<small>needs ${quest.Need} souls</small>` : ""}</h4><ul>${quest.Tasks.map((task) => `<li>${safe(task.Text)}${task.Goal > 1 ? `: <b>${full(task.Goal)}</b>` : ""}</li>`).join("")}</ul>${join(quest.Reward.map(([what, amount]) => prize(what, amount)))}${quest.Opens ? `<p>Then ${link("npcs", quest.Opens)} talks to you.</p>` : ""}</li>`).join("")}</ol>` : "")
+      + (person.Crafts ? crafts(person.Crafts) : "")
       + (again ? part("Repeat quests", `<p>${again.Kill ? "Beat monsters" : "Gather ectoplasm or beat monsters"}. The jobs get bigger with every quest you finish${again.PerDay ? `, up to ${again.PerDay} in one day` : ""}. You always get souls.</p>${again.Stack ? `<p><b>${safe(again.Stack.Name)}</b>: every quest gives your souls ${chance(again.Stack.Each)} more energy, up to ${chance(again.Stack.Each * again.Stack.Most)}.</p>` : ""}${again.Gift.length ? `<p>And one of these:</p>${join(again.Gift.map((item) => link("items", item)))}` : ""}${again.Lanterns.length ? `<p>Every 5th quest also gives one of these lanterns:</p>${join(again.Lanterns.map((soul) => link("souls", soul)))}` : ""}`) : "");
   },
 
@@ -77,7 +90,14 @@ export const ENTRIES = {
   },
 };
 
+// Bella: what she becomes, and everything she makes
+function crafts({ Stages, Recipes, Skip }) {
+  const less = (times) => (times < 1 ? `${Math.round((1 - times) * 100)}% less` : "");
+  return part("How she grows", table(["She is", "After the quest", "Things at once", "Time", "Materials and souls", ""], Stages.map((stage) => [`<b>${safe(stage.Name)}</b>`, safe(stage.After), stage.Slots, less(stage.Time), less(stage.Cost), stage.Anywhere ? "Craft from anywhere" : ""])), "First she is only a cracked heart. Her quests make her whole again.")
+    + part("What she makes", table(["You get", "You need", "Souls", "Time", "She is"], Recipes.map((recipe) => [link(recipe.Kind, recipe.Id, recipe.Amount > 1 ? `${recipe.Amount} ` : ""), join(recipe.Items.map(([id, amount]) => link("items", id, `${amount} `))), souls(recipe.Price), `<span class="one-line">${long(recipe.Minutes)}</span>`, safe(Stages[recipe.Stage - 1].Name)])), `The time also runs while you are offline. You can finish right now for Refined Wishes: 1 hour costs ${Math.ceil(Skip.Price * 60 ** Skip.Power)}, 1 day costs ${Math.ceil(Skip.Price * 1440 ** Skip.Power)}.`);
+}
+
 function ways(field) {
-  const list = book.travel.filter((way) => way.To === field);
+  const list = book.travel.filter((way) => way.To.includes(field));
   return list.length ? table(["What", "Souls you need"], list.map((way) => [way.Kind, way.Need || "None"])) : "";
 }

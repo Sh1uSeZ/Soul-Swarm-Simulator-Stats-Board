@@ -1,5 +1,34 @@
 [
   {
+    "Date": "2027-01-02",
+    "Title": "The Storm Temple",
+    "Changes": [
+      {"Kind": "New", "Text": "A new place for players with 15 souls: the gate at the Pumpkin Patch opens the way to the Storm Temple. A cannon brings you there too."},
+      {"Kind": "New", "Text": "New field: Laurel Ruins. Dig for Golden Laurels and, with luck, Storm Shards. It has its own badge.", "Link": "soulipedia/fields/Laurel%20Ruins"},
+      {"Kind": "New", "Text": "Meet Bella, the Heart of the Abyss. She starts as a cracked heart. Her 10 quests make her whole again, and then she crafts for you.", "Link": "soulipedia/npcs/Bella"},
+      {"Kind": "New", "Text": "Crafting with Bella takes time, and it goes on while you are offline. You can finish right now with Refined Wishes. At the end you can craft from anywhere."},
+      {"Kind": "New", "Text": "Storm Candy gives you 15% more critical hits. Heart Cake lets your souls convert 50% more. Both work for 1 minute.", "Link": "soulipedia/items/StormCandy"},
+      {"Kind": "New", "Text": "6 Monoliths! Put them on a field, and the blocks around them grow back faster. Every kind has its own power. The shop opens with 10 badges.", "Link": "soulipedia/monoliths"},
+      {"Kind": "New", "Text": "The Professor has 3 new quests.", "Link": "soulipedia/npcs/Professor"},
+      {"Kind": "New", "Text": "New players get a helper: one step at a time, with an arrow and pictures."},
+      {"Kind": "Better", "Text": "World events now follow the real clock: one every 30 minutes, at :00 and :30, at the same moment on every server. Day and night follow the same clock, and the timer on the screen is gone.", "Link": "soulipedia/events"},
+      {"Kind": "Better", "Text": "Everybody got a new look: Grandpa, Granny, Flora, the Professor, Rusty, the Captain, Elder Root, Seraphine and the Death King.", "Link": "soulipedia/npcs"},
+      {"Kind": "Better", "Text": "The whole map looks new: 19 kinds of trees, new plants and rocks, and painted grass and cliffs."},
+      {"Kind": "Better", "Text": "Your graveyard is new, with a bubbling potion, dripping goo and real flames."},
+      {"Kind": "Better", "Text": "Ace the Jester's tent has a new mask."},
+      {"Kind": "Better", "Text": "New sounds for buttons, people, bells and stars. Birds sing by day, crickets and an owl at night."},
+      {"Kind": "Better", "Text": "Your souls spread out on the field and around you. They no longer stand in one spot."},
+      {"Kind": "Better", "Text": "The camera flies close to people when they talk to you, and you can still walk."},
+      {"Kind": "Better", "Text": "You can steer a little while you fly from a cannon or slingshot."},
+      {"Kind": "Better", "Text": "The rooms of the bosses have a portal to get out."},
+      {"Kind": "Balance", "Text": "Flora's quests now tell you which fields to dig in, and some need more souls in your tombs.", "Link": "soulipedia/npcs/Flora"},
+      {"Kind": "Balance", "Text": "Goo Curse is new: monsters take damage every 2 seconds and 10% more damage from everything. The Witch Soul also has a Regeneration Potion now.", "Link": "soulipedia/souls/Witch"},
+      {"Kind": "Balance", "Text": "Lucky Totem gives 1.2x on top instead of 1.3x.", "Link": "soulipedia/skills/LuckyTotem"},
+      {"Kind": "Balance", "Text": "The Ent Soul now needs a Slime Soul, and the Dryad Soul needs a Deer Soul.", "Link": "soulipedia/crafting"},
+      {"Kind": "New", "Text": "Soulipedia has pages for Monoliths and world events, everything about Bella, and new photos of all fields and people.", "Website": true}
+    ]
+  },
+  {
     "Date": "2026-12-31",
     "Title": "Harder recipes, stronger blessings",
     "Changes": [

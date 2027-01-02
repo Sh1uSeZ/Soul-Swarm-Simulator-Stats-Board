@@ -83,7 +83,17 @@
   "Vine": "Vine",
   "WaxCandle": "Wax Candle",
   "Web": "Web",
-  "WhiteJelly": "White Jelly"
+  "WhiteJelly": "White Jelly",
+  "Monolith": "Monolith",
+  "StormCandy": "Storm Candy",
+  "HeartCake": "Heart Cake",
+  "GoldLaurel": "Golden Laurel",
+  "StormShard": "Storm Shard",
+  "GlowGoo": "Glow Goo",
+  "AbyssGlass": "Abyss Glass",
+  "HeartThread": "Heart Thread",
+  "StormCore": "Storm Core",
+  "AbyssHeart": "Abyss Heart"
  },
  "Mob_": {
   "Cherub": "Storm Cherub",
@@ -142,7 +152,9 @@
   "StickyFingers": "Sticky Fingers",
   "Stomp": "Stomp",
   "StompPlus": "Stomp+",
-  "WeakSpot": "Weak Spot"
+  "WeakSpot": "Weak Spot",
+  "SkeletonBomb": "Skeleton Bomb",
+  "RegenPotion": "Regeneration Potion"
  },
  "Used_": {
   "Angel": "Angel Soul",
@@ -288,7 +300,17 @@
   "Vine": "Vine",
   "WaxCandle": "Wax Candle",
   "Web": "Web",
-  "WhiteJelly": "White Jelly"
+  "WhiteJelly": "White Jelly",
+  "Monolith": "Monolith",
+  "StormCandy": "Storm Candy",
+  "HeartCake": "Heart Cake",
+  "GoldLaurel": "Golden Laurel",
+  "StormShard": "Storm Shard",
+  "GlowGoo": "Glow Goo",
+  "AbyssGlass": "Abyss Glass",
+  "HeartThread": "Heart Thread",
+  "StormCore": "Storm Core",
+  "AbyssHeart": "Abyss Heart"
  },
  "QuestFor_": {
   "Reaper": "Death King",
